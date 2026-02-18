@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Make Payment — SchoolPro{% endblock %}
+{% block page_title %}Make Payment{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Make Payment</h1>
+        <p>Record a payment for {{ student_fee.student }}</p>
+    </div>
+</div>
+
+<!-- Fee Summary -->
+<div class="stats-grid" style="margin-bottom:28px;">
+    <div class="stat-card primary">
+        <div class="stat-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+        <div class="stat-info">
+            <h3>Rs {{ student_fee.total_amount }}</h3>
+            <p>Total Amount</p>
+        </div>
+    </div>
+    <div class="stat-card success">
+        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+        <div class="stat-info">
+            <h3>Rs {{ student_fee.paid_amount }}</h3>
+            <p>Already Paid</p>
+        </div>
+    </div>
+    <div class="stat-card danger">
+        <div class="stat-icon"><i class="fas fa-exclamation-circle"></i></div>
+        <div class="stat-info">
+            <h3>Rs {{ student_fee.balance }}</h3>
+            <p>Remaining Balance</p>
+        </div>
+    </div>
+</div>
+
+<div class="card" style="max-width:520px;">
+    <div class="card-header">
+        <h2><i class="fas fa-credit-card" style="margin-right:8px;color:var(--primary);"></i> Payment Details</h2>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <ul class="form-error">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <div style="display:flex;gap:10px;">
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-money-bill-wave"></i> Submit Payment
+                </button>
+                <a href="{% url 'student_fee_list' %}" class="btn btn-outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

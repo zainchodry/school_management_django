@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Attendance — SchoolPro{% endblock %}
+{% block page_title %}Attendance{% endblock %}
+{% block nav_attendance %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Attendance Records</h1>
+        <p>Track student attendance</p>
+    </div>
+    <a href="{% url 'attendance_add' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Mark Attendance</a>
+</div>
+
+<div class="card">
+    <div class="card-body no-padding">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Student</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th style="text-align:right;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in items %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td><strong>{{ a.student }}</strong></td>
+                        <td>{{ a.date }}</td>
+                        <td>
+                            {% if a.is_present %}
+                                <span class="badge badge-success">Present</span>
+                            {% else %}
+                                <span class="badge badge-danger">Absent</span>
+                            {% endif %}
+                        </td>
+                        <td style="text-align:right;">
+                            <div class="action-btns" style="justify-content:flex-end;">
+                                <a href="{% url 'attendance_edit' a.pk %}" class="btn btn-sm btn-warning btn-icon" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="{% url 'attendance_delete' a.pk %}" class="btn btn-sm btn-danger btn-icon" title="Delete"
+                                   onclick="return confirm('Delete this record?')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="text-center text-muted" style="padding:40px;">No attendance records yet</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

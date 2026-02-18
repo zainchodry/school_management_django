@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard — SchoolPro{% endblock %}
+{% block page_title %}Student Dashboard{% endblock %}
+{% block nav_dashboard %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Welcome back, Student! 🎓</h1>
+        <p>Track your academics and fees at a glance</p>
+    </div>
+</div>
+
+{% if student %}
+<!-- Stats -->
+<div class="stats-grid">
+    <div class="stat-card primary">
+        <div class="stat-icon"><i class="fas fa-clipboard-check"></i></div>
+        <div class="stat-info">
+            <h3>{{ attendance_pct }}%</h3>
+            <p>Attendance Rate</p>
+        </div>
+    </div>
+    <div class="stat-card success">
+        <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+        <div class="stat-info">
+            <h3>{{ present_count }}/{{ total_attendance }}</h3>
+            <p>Days Present</p>
+        </div>
+    </div>
+    <div class="stat-card warning">
+        <div class="stat-icon"><i class="fas fa-chart-bar"></i></div>
+        <div class="stat-info">
+            <h3>{{ my_results|length }}</h3>
+            <p>Results Available</p>
+        </div>
+    </div>
+    <div class="stat-card info">
+        <div class="stat-icon"><i class="fas fa-wallet"></i></div>
+        <div class="stat-info">
+            <h3>{{ my_fees|length }}</h3>
+            <p>Fee Records</p>
+        </div>
+    </div>
+</div>
+
+<!-- Attendance Progress -->
+<div class="card mb-3">
+    <div class="card-header">
+        <h2><i class="fas fa-chart-line" style="margin-right:8px;color:var(--primary);"></i> Attendance Progress</h2>
+    </div>
+    <div class="card-body">
+        <div style="display:flex;align-items:center;gap:16px;">
+            <div class="progress-bar-container" style="flex:1;">
+                <div class="progress-bar-fill {% if attendance_pct >= 75 %}success{% elif attendance_pct >= 50 %}warning{% else %}danger{% endif %}" style="width: {{ attendance_pct }}%;"></div>
+            </div>
+            <span style="font-weight:700;font-size:1.1rem;color:var(--text-primary);min-width:50px;">{{ attendance_pct }}%</span>
+        </div>
+        <p style="margin-top:10px;font-size:0.82rem;color:var(--text-secondary);">
+            {% if attendance_pct >= 75 %}
+                <span class="text-success"><i class="fas fa-check-circle"></i> Great attendance! Keep it up.</span>
+            {% elif attendance_pct >= 50 %}
+                <span class="text-warning"><i class="fas fa-exclamation-triangle"></i> Your attendance needs improvement.</span>
+            {% else %}
+                <span class="text-danger"><i class="fas fa-times-circle"></i> Low attendance. Please attend classes regularly.</span>
+            {% endif %}
+        </p>
+    </div>
+</div>
+
+<!-- Results & Fees -->
+<div class="dashboard-grid">
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-chart-bar" style="margin-right:8px;color:var(--success);"></i> My Results</h2>
+        </div>
+        <div class="card-body no-padding">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Exam</th>
+                            <th>Subject</th>
+                            <th>Marks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in my_results %}
+                        <tr>
+                            <td>{{ r.exam.name }}</td>
+                            <td>{{ r.subject.name }}</td>
+                            <td><strong>{{ r.marks }}</strong></td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="3" class="text-center text-muted" style="padding:28px;">No results published yet</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-wallet" style="margin-right:8px;color:var(--info);"></i> My Fees</h2>
+        </div>
+        <div class="card-body no-padding">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fee Type</th>
+                            <th>Total</th>
+                            <th>Paid</th>
+                            <th>Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for f in my_fees %}
+                        <tr>
+                            <td>{{ f.fee_structure.name }}</td>
+                            <td>Rs {{ f.total_amount }}</td>
+                            <td class="text-success">Rs {{ f.paid_amount }}</td>
+                            <td>
+                                {% if f.balance > 0 %}
+                                    <span class="badge badge-danger">Rs {{ f.balance }}</span>
+                                {% else %}
+                                    <span class="badge badge-success">Paid</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="4" class="text-center text-muted" style="padding:28px;">No fee records found</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% else %}
+<!-- No Student Profile -->
+<div class="card">
+    <div class="card-body">
+        <div class="empty-state">
+            <div class="empty-icon">📋</div>
+            <h3 style="margin-bottom:8px;">Student Profile Not Set Up</h3>
+            <p>Your student profile hasn't been created yet. Please contact your administrator to link your account to a student record.</p>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

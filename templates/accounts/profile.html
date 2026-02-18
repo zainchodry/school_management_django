@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}My Profile — SchoolPro{% endblock %}
+{% block page_title %}My Profile{% endblock %}
+{% block nav_profile %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>My Profile</h1>
+        <p>View and manage your account information</p>
+    </div>
+    <a href="{% url 'profile_update' %}" class="btn btn-primary">
+        <i class="fas fa-edit"></i> Edit Profile
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="profile-header">
+            <div class="profile-avatar">
+                {{ user.email|make_list|first|upper }}
+            </div>
+            <div class="profile-info">
+                <h2>{% if profile.full_name %}{{ profile.full_name }}{% else %}{{ user.email }}{% endif %}</h2>
+                <p class="profile-email">{{ user.email }}</p>
+                <span class="badge badge-primary" style="margin-top:6px;">{{ user.role }}</span>
+            </div>
+        </div>
+
+        <div class="profile-details">
+            <div class="profile-field">
+                <label>Full Name</label>
+                <span>{% if profile.full_name %}{{ profile.full_name }}{% else %}Not set{% endif %}</span>
+            </div>
+            <div class="profile-field">
+                <label>Email Address</label>
+                <span>{{ user.email }}</span>
+            </div>
+            <div class="profile-field">
+                <label>Phone</label>
+                <span>{% if profile.phone %}{{ profile.phone }}{% else %}Not set{% endif %}</span>
+            </div>
+            <div class="profile-field">
+                <label>Role</label>
+                <span>{{ user.get_role_display }}</span>
+            </div>
+            <div class="profile-field" style="grid-column: 1 / -1;">
+                <label>Address</label>
+                <span>{% if profile.address %}{{ profile.address }}{% else %}Not set{% endif %}</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

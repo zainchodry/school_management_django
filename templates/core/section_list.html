@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Sections — SchoolPro{% endblock %}
+{% block page_title %}Sections{% endblock %}
+{% block nav_sections %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Sections</h1>
+        <p>Manage class sections</p>
+    </div>
+    <a href="{% url 'section_add' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Add Section</a>
+</div>
+
+<div class="card">
+    <div class="card-body no-padding">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Section</th>
+                        <th>Class</th>
+                        <th style="text-align:right;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in sections %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td><strong>{{ s.name }}</strong></td>
+                        <td>{{ s.school_class }}</td>
+                        <td style="text-align:right;">
+                            <div class="action-btns" style="justify-content:flex-end;">
+                                <a href="{% url 'section_edit' s.pk %}" class="btn btn-sm btn-warning btn-icon" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="{% url 'section_delete' s.pk %}" class="btn btn-sm btn-danger btn-icon" title="Delete"
+                                   onclick="return confirm('Delete this section?')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" class="text-center text-muted" style="padding:40px;">No sections added yet</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

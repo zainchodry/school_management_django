@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Classes — SchoolPro{% endblock %}
+{% block page_title %}Classes{% endblock %}
+{% block nav_classes %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Classes</h1>
+        <p>Manage all school classes</p>
+    </div>
+    <a href="{% url 'class_add' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Add Class</a>
+</div>
+
+<div class="card">
+    <div class="card-body no-padding">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Class Name</th>
+                        <th style="text-align:right;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in classes %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td><strong>{{ c.name }}</strong></td>
+                        <td style="text-align:right;">
+                            <div class="action-btns" style="justify-content:flex-end;">
+                                <a href="{% url 'class_edit' c.pk %}" class="btn btn-sm btn-warning btn-icon" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="{% url 'class_delete' c.pk %}" class="btn btn-sm btn-danger btn-icon" title="Delete"
+                                   onclick="return confirm('Delete this class?')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="3" class="text-center text-muted" style="padding:40px;">No classes added yet</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

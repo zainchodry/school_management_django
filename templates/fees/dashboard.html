@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Fee Dashboard — SchoolPro{% endblock %}
+{% block page_title %}Fee Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Fee Management</h1>
+        <p>Overview of fee structures and payments</p>
+    </div>
+</div>
+
+<div class="quick-actions">
+    {% if user.role == "ADMIN" %}
+    <a href="{% url 'fee_structure_list' %}" class="quick-action-card">
+        <div class="qa-icon" style="background:var(--primary-bg);color:var(--primary);"><i class="fas fa-file-invoice-dollar"></i></div>
+        <span class="qa-text">Fee Structures</span>
+    </a>
+    <a href="{% url 'student_fee_list' %}" class="quick-action-card">
+        <div class="qa-icon" style="background:var(--success-bg);color:var(--success);"><i class="fas fa-money-check-alt"></i></div>
+        <span class="qa-text">Student Fees</span>
+    </a>
+    <a href="{% url 'fee_structure_create' %}" class="quick-action-card">
+        <div class="qa-icon" style="background:var(--warning-bg);color:var(--warning);"><i class="fas fa-plus-circle"></i></div>
+        <span class="qa-text">New Fee Structure</span>
+    </a>
+    <a href="{% url 'student_fee_create' %}" class="quick-action-card">
+        <div class="qa-icon" style="background:var(--info-bg);color:var(--info);"><i class="fas fa-plus"></i></div>
+        <span class="qa-text">Assign Fee</span>
+    </a>
+    {% else %}
+    <div class="card" style="grid-column:1/-1;">
+        <div class="card-body text-center" style="padding:40px;">
+            <div style="font-size:2.5rem;margin-bottom:12px;opacity:0.3;">💰</div>
+            <p class="text-muted">Contact your administrator for fee-related queries.</p>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

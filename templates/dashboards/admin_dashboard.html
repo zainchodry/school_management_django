@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — SchoolPro{% endblock %}
+{% block page_title %}Admin Dashboard{% endblock %}
+{% block nav_dashboard %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Welcome back, Admin! 👋</h1>
+        <p>Here's an overview of your school management system</p>
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="stats-grid">
+    <div class="stat-card primary">
+        <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+        <div class="stat-info">
+            <h3>{{ total_students }}</h3>
+            <p>Total Students</p>
+        </div>
+    </div>
+    <div class="stat-card success">
+        <div class="stat-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+        <div class="stat-info">
+            <h3>{{ total_teachers }}</h3>
+            <p>Total Teachers</p>
+        </div>
+    </div>
+    <div class="stat-card warning">
+        <div class="stat-icon"><i class="fas fa-school"></i></div>
+        <div class="stat-info">
+            <h3>{{ total_classes }}</h3>
+            <p>Total Classes</p>
+        </div>
+    </div>
+    <div class="stat-card info">
+        <div class="stat-icon"><i class="fas fa-book"></i></div>
+        <div class="stat-info">
+            <h3>{{ total_subjects }}</h3>
+            <p>Total Subjects</p>
+        </div>
+    </div>
+    <div class="stat-card success">
+        <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
+        <div class="stat-info">
+            <h3>{{ total_sections }}</h3>
+            <p>Total Sections</p>
+        </div>
+    </div>
+    <div class="stat-card primary">
+        <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+        <div class="stat-info">
+            <h3>{{ total_exams }}</h3>
+            <p>Total Exams</p>
+        </div>
+    </div>
+    <div class="stat-card success">
+        <div class="stat-icon"><i class="fas fa-money-bill-wave"></i></div>
+        <div class="stat-info">
+            <h3>{{ total_fees_collected }}</h3>
+            <p>Fees Collected (Rs)</p>
+        </div>
+    </div>
+    <div class="stat-card danger">
+        <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
+        <div class="stat-info">
+            <h3>{{ total_fees_pending }}</h3>
+            <p>Fees Pending (Rs)</p>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="page-header" style="margin-top:12px;">
+    <h2 style="font-size:1.1rem;">Quick Actions</h2>
+</div>
+<div class="quick-actions">
+    <a href="{% url 'student_add' %}" class="quick-action-card">
+        <div class="qa-icon" style="background:var(--primary-bg);color:var(--primary);"><i class="fas fa-user-plus"></i></div>
+        <span class="qa-text">Add Student</span>
+    </a>
+    <a href="{% url 'teacher_add' %}" class="quick-action-card">
+        <div class="qa-icon" style="background:var(--success-bg);color:var(--success);"><i class="fas fa-user-plus"></i></div>
+        <span class="qa-text">Add Teacher</span>
+    </a>
+    <a href="{% url 'class_add' %}" class="quick-action-card">
+        <div class="qa-icon" style="background:var(--warning-bg);color:var(--warning);"><i class="fas fa-plus-circle"></i></div>
+        <span class="qa-text">Add Class</span>
+    </a>
+    <a href="{% url 'exam_add' %}" class="quick-action-card">
+        <div class="qa-icon" style="background:var(--info-bg);color:var(--info);"><i class="fas fa-file-alt"></i></div>
+        <span class="qa-text">Create Exam</span>
+    </a>
+    <a href="{% url 'fee_structure_create' %}" class="quick-action-card">
+        <div class="qa-icon" style="background:var(--danger-bg);color:var(--danger);"><i class="fas fa-dollar-sign"></i></div>
+        <span class="qa-text">Fee Structure</span>
+    </a>
+</div>
+
+<!-- Recent Activity -->
+<div class="dashboard-grid">
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-user-graduate" style="margin-right:8px;color:var(--primary);"></i> Recent Students</h2>
+            <a href="{% url 'student_list' %}" class="btn btn-sm btn-outline">View All</a>
+        </div>
+        <div class="card-body no-padding">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Roll No</th>
+                            <th>Class</th>
+                            <th>Section</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in recent_students %}
+                        <tr>
+                            <td><strong>{{ s.roll_no }}</strong></td>
+                            <td>{{ s.school_class|default:"-" }}</td>
+                            <td>{{ s.section|default:"-" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="3" class="text-center text-muted" style="padding:28px;">No students yet</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-money-bill-wave" style="margin-right:8px;color:var(--success);"></i> Recent Payments</h2>
+            <a href="{% url 'student_fee_list' %}" class="btn btn-sm btn-outline">View All</a>
+        </div>
+        <div class="card-body no-padding">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Amount</th>
+                            <th>Method</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in recent_payments %}
+                        <tr>
+                            <td>{{ p.student_fee.student }}</td>
+                            <td><strong>Rs {{ p.amount }}</strong></td>
+                            <td><span class="badge badge-success">{{ p.get_method_display }}</span></td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="3" class="text-center text-muted" style="padding:28px;">No payments yet</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — SchoolPro</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="auth-wrapper">
+        <!-- Left Panel -->
+        <div class="auth-left">
+            <div class="auth-brand">
+                <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h1>SchoolPro</h1>
+                <p>The complete school management platform for modern education</p>
+            </div>
+            <div class="auth-features">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-users"></i></div>
+                    <span>Manage students, teachers & staff</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <span>Track attendance & academic results</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-wallet"></i></div>
+                    <span>Streamlined fee collection & reports</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel — Login Form -->
+        <div class="auth-right">
+            <div class="auth-form-wrapper">
+                <h2>Welcome Back</h2>
+                <p class="auth-subtitle">Sign in to your account to continue</p>
+
+                {% if form.non_field_errors %}
+                    {% for error in form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-circle"></i> {{ error }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label for="id_username"><i class="fas fa-envelope" style="margin-right:6px;color:var(--primary);"></i> Email Address</label>
+                        {{ form.username }}
+                        {% if form.username.errors %}
+                            <ul class="form-error">
+                                {% for e in form.username.errors %}<li>{{ e }}</li>{% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_password"><i class="fas fa-lock" style="margin-right:6px;color:var(--primary);"></i> Password</label>
+                        {{ form.password }}
+                        {% if form.password.errors %}
+                            <ul class="form-error">
+                                {% for e in form.password.errors %}<li>{{ e }}</li>{% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+
+                    <div class="auth-links">
+                        <a href="{% url 'forgot_password' %}">Forgot password?</a>
+                    </div>
+                </form>
+
+                <div class="auth-footer">
+                    Don't have an account? <a href="{% url 'register' %}">Create one</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

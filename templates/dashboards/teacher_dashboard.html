@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Teacher Dashboard — SchoolPro{% endblock %}
+{% block page_title %}Teacher Dashboard{% endblock %}
+{% block nav_dashboard %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Welcome, Teacher! 📚</h1>
+        <p>Manage attendance, exams, and results from here</p>
+    </div>
+</div>
+
+<!-- Stats -->
+<div class="stats-grid">
+    <div class="stat-card primary">
+        <div class="stat-icon"><i class="fas fa-clipboard-check"></i></div>
+        <div class="stat-info">
+            <h3>{{ total_attendance }}</h3>
+            <p>Attendance Records</p>
+        </div>
+    </div>
+    <div class="stat-card warning">
+        <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+        <div class="stat-info">
+            <h3>{{ total_exams }}</h3>
+            <p>Total Exams</p>
+        </div>
+    </div>
+    <div class="stat-card success">
+        <div class="stat-icon"><i class="fas fa-chart-bar"></i></div>
+        <div class="stat-info">
+            <h3>{{ total_results }}</h3>
+            <p>Results Published</p>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="quick-actions">
+    <a href="{% url 'attendance_add' %}" class="quick-action-card">
+        <div class="qa-icon" style="background:var(--primary-bg);color:var(--primary);"><i class="fas fa-plus"></i></div>
+        <span class="qa-text">Mark Attendance</span>
+    </a>
+    <a href="{% url 'exam_add' %}" class="quick-action-card">
+        <div class="qa-icon" style="background:var(--warning-bg);color:var(--warning);"><i class="fas fa-plus-circle"></i></div>
+        <span class="qa-text">Create Exam</span>
+    </a>
+    <a href="{% url 'result_add' %}" class="quick-action-card">
+        <div class="qa-icon" style="background:var(--success-bg);color:var(--success);"><i class="fas fa-upload"></i></div>
+        <span class="qa-text">Add Result</span>
+    </a>
+</div>
+
+<!-- Recent Activity -->
+<div class="dashboard-grid">
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-clipboard-check" style="margin-right:8px;color:var(--primary);"></i> Recent Attendance</h2>
+            <a href="{% url 'attendance_list' %}" class="btn btn-sm btn-outline">View All</a>
+        </div>
+        <div class="card-body no-padding">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for a in recent_attendance %}
+                        <tr>
+                            <td>{{ a.student }}</td>
+                            <td>{{ a.date }}</td>
+                            <td>
+                                {% if a.is_present %}
+                                    <span class="badge badge-success">Present</span>
+                                {% else %}
+                                    <span class="badge badge-danger">Absent</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="3" class="text-center text-muted" style="padding:28px;">No attendance records yet</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-file-alt" style="margin-right:8px;color:var(--warning);"></i> Recent Exams</h2>
+            <a href="{% url 'exam_list' %}" class="btn btn-sm btn-outline">View All</a>
+        </div>
+        <div class="card-body no-padding">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Exam</th>
+                            <th>Class</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for e in upcoming_exams %}
+                        <tr>
+                            <td><strong>{{ e.name }}</strong></td>
+                            <td>{{ e.school_class }}</td>
+                            <td>{{ e.date }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="3" class="text-center text-muted" style="padding:28px;">No exams yet</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Student Fees — SchoolPro{% endblock %}
+{% block page_title %}Student Fees{% endblock %}
+{% block nav_student_fees %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Student Fees</h1>
+        <p>Track fees and balances for all students</p>
+    </div>
+    {% if user.role == "ADMIN" %}
+    <a href="{% url 'student_fee_create' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Assign Fee</a>
+    {% endif %}
+</div>
+
+<div class="card">
+    <div class="card-body no-padding">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Student</th>
+                        <th>Fee Type</th>
+                        <th>Total</th>
+                        <th>Paid</th>
+                        <th>Balance</th>
+                        <th style="text-align:right;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for f in fees %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td><strong>{{ f.student }}</strong></td>
+                        <td>{{ f.fee_structure.name }}</td>
+                        <td>Rs {{ f.total_amount }}</td>
+                        <td class="text-success">Rs {{ f.paid_amount }}</td>
+                        <td>
+                            {% if f.balance > 0 %}
+                                <span class="badge badge-danger">Rs {{ f.balance }}</span>
+                            {% else %}
+                                <span class="badge badge-success">Cleared</span>
+                            {% endif %}
+                        </td>
+                        <td style="text-align:right;">
+                            {% if f.balance > 0 %}
+                            <a href="{% url 'make_payment' f.pk %}" class="btn btn-sm btn-success">
+                                <i class="fas fa-credit-card"></i> Pay
+                            </a>
+                            {% else %}
+                            <span class="text-muted">—</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="7" class="text-center text-muted" style="padding:40px;">No fee records found</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

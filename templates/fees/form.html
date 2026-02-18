@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Fees — SchoolPro{% endblock %}
+{% block page_title %}Fee Form{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Fee Record</h1>
+        <p>Create or edit a fee record</p>
+    </div>
+</div>
+
+<div class="card" style="max-width:560px;">
+    <div class="card-body">
+        {% if form.non_field_errors %}
+            {% for error in form.non_field_errors %}
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-circle"></i> {{ error }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <ul class="form-error">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <div style="display:flex;gap:10px;">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Save
+                </button>
+                <a href="javascript:history.back()" class="btn btn-outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Subjects — SchoolPro{% endblock %}
+{% block page_title %}Subjects{% endblock %}
+{% block nav_subjects %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Subjects</h1>
+        <p>Manage all subjects</p>
+    </div>
+    <a href="{% url 'subject_add' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Add Subject</a>
+</div>
+
+<div class="card">
+    <div class="card-body no-padding">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Subject Name</th>
+                        <th>Code</th>
+                        <th style="text-align:right;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in subjects %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td><strong>{{ s.name }}</strong></td>
+                        <td><span class="badge badge-primary">{{ s.code }}</span></td>
+                        <td style="text-align:right;">
+                            <div class="action-btns" style="justify-content:flex-end;">
+                                <a href="{% url 'subject_edit' s.pk %}" class="btn btn-sm btn-warning btn-icon" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="{% url 'subject_delete' s.pk %}" class="btn btn-sm btn-danger btn-icon" title="Delete"
+                                   onclick="return confirm('Delete this subject?')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" class="text-center text-muted" style="padding:40px;">No subjects added yet</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

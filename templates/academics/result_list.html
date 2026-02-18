@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Results — SchoolPro{% endblock %}
+{% block page_title %}Results{% endblock %}
+{% block nav_results %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Results</h1>
+        <p>View and manage student results</p>
+    </div>
+    {% if user.role == "ADMIN" or user.role == "TEACHER" %}
+    <a href="{% url 'result_add' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Add Result</a>
+    {% endif %}
+</div>
+
+<div class="card">
+    <div class="card-body no-padding">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Student</th>
+                        <th>Exam</th>
+                        <th>Subject</th>
+                        <th>Marks</th>
+                        {% if user.role == "ADMIN" or user.role == "TEACHER" %}
+                        <th style="text-align:right;">Actions</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in items %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td><strong>{{ r.student }}</strong></td>
+                        <td>{{ r.exam.name }}</td>
+                        <td>{{ r.subject.name }}</td>
+                        <td>
+                            <span class="badge {% if r.marks >= 80 %}badge-success{% elif r.marks >= 50 %}badge-warning{% else %}badge-danger{% endif %}">
+                                {{ r.marks }}
+                            </span>
+                        </td>
+                        {% if user.role == "ADMIN" or user.role == "TEACHER" %}
+                        <td style="text-align:right;">
+                            <div class="action-btns" style="justify-content:flex-end;">
+                                <a href="{% url 'result_edit' r.pk %}" class="btn btn-sm btn-warning btn-icon" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="{% url 'result_delete' r.pk %}" class="btn btn-sm btn-danger btn-icon" title="Delete"
+                                   onclick="return confirm('Delete this result?')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                        {% endif %}
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="{% if user.role == 'ADMIN' or user.role == 'TEACHER' %}6{% else %}5{% endif %}" class="text-center text-muted" style="padding:40px;">No results found</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
